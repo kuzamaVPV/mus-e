@@ -90,10 +90,7 @@ function shortQuote(text: string): string {
   return `« ${clean.slice(0, 40)}… »`;
 }
 
-export function analyzeTurn(
-  telemetry: TurnTelemetry,
-  _session: DetectiveSession
-): DetectiveObservation {
+export function analyzeTurn(telemetry: TurnTelemetry): DetectiveObservation {
   const text = telemetry.text.trim();
   const len = text.length;
   const seconds = Math.max(0.4, telemetry.elapsedMs / 1000);
@@ -267,7 +264,7 @@ export function stepDetective(
   telemetry: TurnTelemetry,
   prev: DetectiveSession
 ): { session: DetectiveSession; reply: string } {
-  const obs = analyzeTurn(telemetry, prev);
+  const obs = analyzeTurn(telemetry);
   const nextTurn = prev.turn + 1;
   const nextScore = Math.max(0, Math.min(100, prev.aiScore + obs.aiDelta));
   const nextClues = obs.clue ? [...prev.clues, obs.clue] : prev.clues;
