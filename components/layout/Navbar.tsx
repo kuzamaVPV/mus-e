@@ -7,15 +7,16 @@ import { AccessibilityPanel } from './AccessibilityPanel';
 
 const NAV_ITEMS = [
   { href: '/', label: 'Accueil' },
-  { href: '/musee/', label: 'Musée' },
-  { href: '/salles/sante/', label: 'Santé' },
-  { href: '/salles/environnement/', label: 'Climat' },
-  { href: '/salles/technologie/', label: 'Tech 2046' },
-  { href: '/salles/espace/', label: 'Espace' },
-  { href: '/chronos/', label: 'Chronos' },
-  { href: '/time-shift/', label: 'Time//Shift' },
-  { href: '/cyber-escape/', label: 'Cyber Escape' },
-  { href: '/detective-ia/', label: 'To IA' },
+  { href: '/musee', label: 'Musée' },
+  { href: '/salles/sante', label: 'Santé' },
+  { href: '/salles/environnement', label: 'Climat' },
+  { href: '/salles/technologie', label: 'Tech 2046' },
+  { href: '/salles/espace', label: 'Espace' },
+  { href: '/chronos', label: 'Chronos' },
+  { href: '/time-shift', label: 'Time//Shift' },
+  { href: '/cyber-escape', label: 'Cyber Escape' },
+  { href: '/inspecteur-pixel', label: 'Pixel IA' },
+  { href: '/detective-ia', label: 'Turing-46' },
 ];
 
 export function Navbar() {

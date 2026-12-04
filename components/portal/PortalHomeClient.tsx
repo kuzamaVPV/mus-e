@@ -519,11 +519,14 @@ export function PortalHomeClient() {
             <Link className="pt-cta pt-cta-alt" href="/chronos/">
               CHRONOS
             </Link>
-            <Link className="pt-cta pt-cta-alt" href="/cyber-escape/">
+            <Link className="pt-cta pt-cta-alt" href="/cyber-escape">
               Cyber Escape
             </Link>
-            <Link className="pt-cta pt-cta-alt" href="/detective-ia/">
-              To IA or not to BE
+            <Link className="pt-cta pt-cta-alt" href="/inspecteur-pixel">
+              Inspecteur Pixel
+            </Link>
+            <Link className="pt-cta pt-cta-alt" href="/detective-ia">
+              Turing-46
             </Link>
           </div>
         </div>

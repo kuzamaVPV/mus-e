@@ -246,9 +246,15 @@ export function MuseumHubClient() {
                   Déverrouiller le coffre → {badges.cyber ? `(${badges.cyber})` : ''}
                 </span>
               </Link>
-              <Link href="/detective-ia/" className="wing-card wing-ai">
+              <Link href="/inspecteur-pixel" className="wing-card wing-ai">
+                <span className="wing-ico" aria-hidden="true">🎭</span>
+                <h3>À peu près humain · Pixel</h3>
+                <p>Défi Deliwrapp & Co · 6 questions avec l&apos;Inspecteur Pixel et carnet d&apos;indices.</p>
+                <span className="wing-cta">Affronter Pixel →</span>
+              </Link>
+              <Link href="/detective-ia" className="wing-card wing-ai">
                 <span className="wing-ico" aria-hidden="true">🕵️</span>
-                <h3>To IA or not to BE</h3>
+                <h3>To IA or not to BE · Turing-46</h3>
                 <p>Défi Deliwrapp & Co · Notre détective numérique vous soupçonne d&apos;être une IA.</p>
                 <span className="wing-cta">
                   Passer l&apos;interrogatoire → {badges.detective ? `(${badges.detective})` : ''}
