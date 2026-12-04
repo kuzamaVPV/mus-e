@@ -1,5 +1,5 @@
-import { MuseumHubClient } from '@/components/museum/MuseumHubClient';
+import { PortalHomeClient } from '@/components/portal/PortalHomeClient';
 
 export default function HomePage() {
-  return <MuseumHubClient />;
+  return <PortalHomeClient />;
 }

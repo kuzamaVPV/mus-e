@@ -6,8 +6,8 @@ import { usePathname } from 'next/navigation';
 import { AccessibilityPanel } from './AccessibilityPanel';
 
 const NAV_ITEMS = [
-  { href: '/', label: 'Musée' },
-  { href: '/portail/', label: 'Portail' },
+  { href: '/', label: 'Accueil' },
+  { href: '/musee/', label: 'Musée' },
   { href: '/salles/sante/', label: 'Santé' },
   { href: '/salles/environnement/', label: 'Climat' },
   { href: '/salles/technologie/', label: 'Tech 2046' },
