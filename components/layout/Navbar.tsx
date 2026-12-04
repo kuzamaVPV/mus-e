@@ -6,11 +6,16 @@ import { usePathname } from 'next/navigation';
 import { AccessibilityPanel } from './AccessibilityPanel';
 
 const NAV_ITEMS = [
-  { href: '/', label: '🏛️ Musée 2006–2046' },
-  { href: '/salles/sante/', label: '🧬 Salle Santé' },
-  { href: '/salles/espace/', label: '🚀 Salle Espace' },
-  { href: '/cyber-escape/', label: '🔐 Cyber Escape' },
-  { href: '/detective-ia/', label: '🕵️ To IA or not to BE' },
+  { href: '/', label: 'Musée' },
+  { href: '/portail/', label: 'Portail' },
+  { href: '/salles/sante/', label: 'Santé' },
+  { href: '/salles/environnement/', label: 'Climat' },
+  { href: '/salles/technologie/', label: 'Tech 2046' },
+  { href: '/salles/espace/', label: 'Espace' },
+  { href: '/chronos/', label: 'Chronos' },
+  { href: '/time-shift/', label: 'Time//Shift' },
+  { href: '/cyber-escape/', label: 'Cyber Escape' },
+  { href: '/detective-ia/', label: 'To IA' },
 ];
 
 export function Navbar() {

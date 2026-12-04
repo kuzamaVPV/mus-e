@@ -196,14 +196,14 @@ button {
   padding: 0.4rem 0.7rem;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1180px) {
   .burger {
     display: block;
   }
   .nav-links {
     display: none;
     position: absolute;
-    top: 64px;
+    top: 68px;
     left: 0;
     right: 0;
     flex-direction: column;
@@ -213,6 +213,19 @@ button {
   .nav-links.open {
     display: flex;
   }
+}
+
+.wing-frame-wrap {
+  width: 100%;
+  min-height: calc(100vh - 68px);
+  background: #060912;
+}
+
+.wing-iframe {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 68px);
+  border: 0;
 }
 
 /* ---- Cinematic Full-Bleed Editorial Hero ---- */

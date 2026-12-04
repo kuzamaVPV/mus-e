@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technology 2046 — The Future in Pastel</title>
+<style>
+  :root{
+    --rose:#ffd6e8; --peach:#ffe2cc; --yellow:#fff4c2; --mint:#cdf5e1;
+    --sky:#cfe8ff; --lavender:#e3d4ff; --ink:#3b3558; --ink-soft:#6c6690;
+    --card:rgba(255,255,255,.58); --edge:rgba(255,255,255,.85);
+    --shadow:0 18px 50px rgba(120,100,180,.18);
+    --bg1:#fde7f3; --bg2:#e4ecff; --bg3:#dcf7ec;
+  }
+  body.night{
+    --ink:#f3eeff; --ink-soft:#c9bfe8;
+    --card:rgba(60,50,100,.55); --edge:rgba(255,255,255,.18);
+    --shadow:0 18px 50px rgba(0,0,0,.35);
+    --bg1:#2b2250; --bg2:#1f2a55; --bg3:#1c3b49;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(120deg,var(--bg1),var(--bg2),var(--bg3));
+    background-size:300% 300%;
+    animation:bgshift 24s ease infinite;
+    overflow-x:hidden;
+    transition:color .6s;
+  }
+  @keyframes bgshift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+  /* ===== AI BACKGROUND ===== */
+  .aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;mix-blend-mode:multiply;will-change:transform}
+  body.night .orb{mix-blend-mode:screen;opacity:.35}
+  .orb.o1{width:46vw;height:46vw;left:-10vw;top:-10vw;background:#ffb8d9;animation:drift1 26s ease-in-out infinite}
+  .orb.o2{width:40vw;height:40vw;right:-8vw;top:10vh;background:#b9a6ff;animation:drift2 32s ease-in-out infinite}
+  .orb.o3{width:44vw;height:44vw;left:20vw;bottom:-18vw;background:#9fd3ff;animation:drift3 29s ease-in-out infinite}
+  .orb.o4{width:30vw;height:30vw;right:15vw;bottom:5vh;background:#a5ecc8;animation:drift1 35s ease-in-out infinite reverse}
+  .orb.o5{width:26vw;height:26vw;left:5vw;top:45vh;background:#ffe29a;animation:drift2 38s ease-in-out infinite reverse}
+  @keyframes drift1{50%{transform:translate(18vw,12vh) scale(1.2)}}
+  @keyframes drift2{50%{transform:translate(-20vw,16vh) scale(.85)}}
+  @keyframes drift3{50%{transform:translate(14vw,-18vh) scale(1.15)}}
+  #neural{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.05;
+    background-image:radial-gradient(#000 1px,transparent 1px);background-size:5px 5px}
+  .ai-badge{
+    position:fixed;left:14px;bottom:14px;z-index:60;font-size:.72rem;padding:6px 12px;border-radius:999px;
+    background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--edge);color:var(--ink-soft);
+    display:flex;gap:8px;align-items:center;
+  }
+  .ai-badge i{width:8px;height:8px;border-radius:50%;background:#7fe3b8;box-shadow:0 0 8px #7fe3b8;animation:blink 1.4s infinite}
+  @keyframes blink{50%{opacity:.3}}
+
+  main,header,footer,nav{position:relative;z-index:1}
+
+  /* NAV */
+  nav{
+    position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;
+    display:flex;gap:6px;align-items:center;padding:8px 10px;border-radius:999px;
+    background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--edge);box-shadow:var(--shadow);
+    max-width:94vw;overflow-x:auto;
+  }
+  nav a{color:var(--ink);text-decoration:none;font-size:.9rem;padding:8px 14px;border-radius:999px;white-space:nowrap;transition:.3s}
+  nav a:hover,nav a.active{background:linear-gradient(135deg,var(--rose),var(--lavender));color:#3b3558}
+  nav button{border:0;background:var(--yellow);border-radius:50%;width:36px;height:36px;font-size:1.1rem;cursor:pointer;flex:none}
+
+  /* HERO */
+  header.hero{
+    min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;padding:120px 20px 40px;overflow:hidden;position:relative;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem,8vw,6rem);line-height:1.02;letter-spacing:-2px;
+    background:linear-gradient(90deg,#ff9ec7,#b79cff,#7cc7ff,#7fe3b8,#ffc58a,#ff9ec7);
+    background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:rainbow 10s linear infinite;
+  }
+  @keyframes rainbow{to{background-position:300% 0}}
+  .hero p.sub{max-width:640px;margin:22px auto 30px;font-size:1.15rem;color:var(--ink-soft)}
+  .typewriter{font-weight:700;color:var(--ink);border-right:3px solid #b79cff;padding-right:4px}
+  .btn{
+    display:inline-block;border:0;cursor:pointer;font-size:1rem;font-weight:600;color:#3b3558;
+    padding:14px 28px;border-radius:999px;text-decoration:none;margin:4px;
+    background:linear-gradient(135deg,var(--rose),var(--lavender));box-shadow:var(--shadow);transition:.3s;
+  }
+  .btn:hover{transform:translateY(-3px) scale(1.04)}
+  .btn.alt{background:linear-gradient(135deg,var(--mint),var(--sky))}
+
+  /* Sky / city */
+  .sky{position:absolute;inset:0;z-index:-1;overflow:hidden}
+  .sun{
+    position:absolute;right:12%;top:14%;width:150px;height:150px;border-radius:50%;
+    background:radial-gradient(circle,#fff6c9,#ffd9a8 60%,transparent 72%);filter:blur(2px);
+    animation:pulse 6s ease-in-out infinite;
+  }
+  @keyframes pulse{50%{transform:scale(1.12);opacity:.85}}
+  .cloud{position:absolute;background:#fff;border-radius:60px;opacity:.7;filter:blur(1px);animation:cloud linear infinite}
+  .cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+  .cloud::before{width:50%;height:160%;left:15%;top:-70%}
+  .cloud::after{width:38%;height:130%;right:14%;top:-45%}
+  body.night .cloud{opacity:.12}
+  @keyframes cloud{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+  .skyline{position:absolute;bottom:0;left:0;width:100%;height:36vh;min-height:220px}
+  .car{position:absolute;width:130px;filter:drop-shadow(0 10px 14px rgba(120,100,180,.3));will-change:transform}
+  .car.v1{top:22%;animation:fly1 18s linear infinite}
+  .car.v2{top:42%;width:95px;animation:fly2 24s linear infinite;animation-delay:-8s}
+  .car.v3{top:60%;width:110px;animation:fly3 21s linear infinite;animation-delay:-4s}
+  @keyframes fly1{0%{transform:translate(-20vw,0)}50%{transform:translate(50vw,-30px)}100%{transform:translate(120vw,10px)}}
+  @keyframes fly2{0%{transform:translate(120vw,0) scaleX(-1)}50%{transform:translate(50vw,24px) scaleX(-1)}100%{transform:translate(-20vw,-10px) scaleX(-1)}}
+  @keyframes fly3{0%{transform:translate(-20vw,0)}50%{transform:translate(45vw,-40px)}100%{transform:translate(120vw,0)}}
+  .flame{animation:flame .25s ease-in-out infinite alternate;transform-origin:center}
+  @keyframes flame{from{opacity:.55;transform:scaleX(.8)}to{opacity:1;transform:scaleX(1.25)}}
+
+  /* SECTIONS */
+  section{padding:100px 6vw;max-width:1250px;margin:auto}
+  section h2{font-size:clamp(1.9rem,4.5vw,3.2rem);margin-bottom:12px;letter-spacing:-1px}
+  section .intro{color:var(--ink-soft);max-width:680px;margin-bottom:46px;font-size:1.08rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:26px}
+  .card{
+    background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--edge);border-radius:28px;
+    padding:22px;box-shadow:var(--shadow);transition:transform .25s ease, box-shadow .25s;
+    transform-style:preserve-3d;will-change:transform;
+  }
+  .card h3{margin:14px 0 8px;font-size:1.3rem}
+  .card p{color:var(--ink-soft);font-size:.97rem;line-height:1.55}
+  .tag{display:inline-block;margin-top:14px;padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:600;color:#3b3558}
+  .t1{background:var(--rose)}.t2{background:var(--mint)}.t3{background:var(--sky)}.t4{background:var(--yellow)}.t5{background:var(--lavender)}.t6{background:var(--peach)}
+  figure.ai-img{
+    border-radius:20px;overflow:hidden;aspect-ratio:16/10;position:relative;
+    background:linear-gradient(135deg,var(--rose),var(--lavender));
+  }
+  figure.ai-img svg,figure.ai-img img{width:100%;height:100%;object-fit:cover;display:block}
+  figure.ai-img figcaption{
+    position:absolute;left:10px;bottom:10px;font-size:.7rem;background:rgba(255,255,255,.8);color:#3b3558;
+    padding:3px 10px;border-radius:999px;
+  }
+
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s, transform .9s}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;text-align:center}
+  .stat{padding:30px 14px;border-radius:26px;background:var(--card);border:1px solid var(--edge);box-shadow:var(--shadow);backdrop-filter:blur(12px)}
+  .stat b{display:block;font-size:2.6rem;background:linear-gradient(90deg,#ff9ec7,#8f8bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{color:var(--ink-soft);font-size:.95rem}
+
+  /* Pilot arena */
+  .arena{
+    position:relative;height:420px;border-radius:32px;overflow:hidden;cursor:none;
+    background:linear-gradient(180deg,#cfe8ff 0%,#ffe2f0 55%,#fff4c2 100%);
+    border:1px solid var(--edge);box-shadow:var(--shadow);
+  }
+  body.night .arena{background:linear-gradient(180deg,#1f2a55,#4a3a82 60%,#7a5aa0)}
+  #myCar{position:absolute;width:120px;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+  .star{position:absolute;width:34px;height:34px;font-size:26px;animation:bob 3s ease-in-out infinite;user-select:none}
+  @keyframes bob{50%{transform:translateY(-12px) rotate(10deg)}}
+  .hud{position:absolute;top:14px;left:18px;right:18px;display:flex;justify-content:space-between;font-weight:700;z-index:3}
+  .hud span{background:var(--card);padding:8px 16px;border-radius:999px;backdrop-filter:blur(8px)}
+  .hint{margin-top:14px;color:var(--ink-soft);font-size:.95rem;text-align:center}
+
+  /* Timeline */
+  .timeline{position:relative;padding-left:34px}
+  .timeline::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:4px;border-radius:4px;background:linear-gradient(var(--rose),var(--lavender),var(--sky),var(--mint))}
+  .milestone{position:relative;margin-bottom:30px}
+  .milestone::before{content:"";position:absolute;left:-34px;top:8px;width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid var(--lavender);box-shadow:0 0 0 6px rgba(183,156,255,.2)}
+  .milestone h4{font-size:1.15rem}
+  .milestone small{color:#9a8fe0;font-weight:700}
+  .milestone p{color:var(--ink-soft)}
+
+  /* AI chat */
+  .chat{max-width:680px;margin:auto;background:var(--card);border:1px solid var(--edge);border-radius:28px;padding:20px;box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+  .thread{height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:6px}
+  .msg{max-width:82%;padding:10px 16px;border-radius:20px;font-size:.96rem;animation:pop .35s}
+  @keyframes pop{from{opacity:0;transform:scale(.9)}}
+  .msg.ai{background:var(--lavender);color:#3b3558;border-bottom-left-radius:6px;align-self:flex-start}
+  .msg.me{background:var(--mint);color:#3b3558;border-bottom-right-radius:6px;align-self:flex-end}
+  .chat form{display:flex;gap:10px;margin-top:14px}
+  .chat input{flex:1;border:0;border-radius:999px;padding:13px 20px;font-size:1rem;background:rgba(255,255,255,.8);color:#3b3558;outline:none}
+  .chat .btn{padding:12px 22px;margin:0}
+  .suggest{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .suggest button{border:0;border-radius:999px;padding:6px 14px;background:var(--yellow);color:#3b3558;cursor:pointer;font-size:.82rem}
+
+
+  /* ===== 2046 WORLD ===== */
+  .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+  .tabs button{border:0;cursor:pointer;font-size:.95rem;font-weight:600;color:#3b3558;padding:10px 20px;border-radius:999px;background:var(--card);border:1px solid var(--edge);backdrop-filter:blur(10px);transition:.3s}
+  .tabs button[aria-selected=true]{background:linear-gradient(135deg,var(--rose),var(--lavender));box-shadow:var(--shadow)}
+  body.night .tabs button:not([aria-selected=true]){color:var(--ink)}
+  .day{display:none;grid-template-columns:120px 1fr;gap:24px;align-items:center;background:var(--card);border:1px solid var(--edge);border-radius:28px;padding:28px;box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+  .day.on{display:grid;animation:pop .45s}
+  .day .big{font-size:5.5rem;text-align:center;filter:drop-shadow(0 8px 14px rgba(120,100,180,.3))}
+  .day h3{font-size:1.4rem;margin-bottom:8px}
+  .day p{color:var(--ink-soft);line-height:1.65}
+  .note{margin-top:34px;text-align:center;color:var(--ink-soft);font-size:.9rem;font-style:italic}
+  @media(max-width:560px){.day.on{grid-template-columns:1fr}}
+
+  /* ===== QUIZ ===== */
+  .quiz{max-width:720px;margin:auto;background:var(--card);border:1px solid var(--edge);border-radius:32px;padding:30px;box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+  .qtop{display:flex;justify-content:space-between;font-weight:700;margin-bottom:12px;font-size:.95rem}
+  .bar{height:10px;border-radius:999px;background:rgba(255,255,255,.6);overflow:hidden;margin-bottom:24px}
+  .bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#ff9ec7,#8f8bff,#7cc7ff);transition:width .5s}
+  .quiz h3{font-size:1.4rem;margin-bottom:18px;line-height:1.3}
+  .opts{display:grid;gap:12px}
+  .opt{border:2px solid transparent;cursor:pointer;text-align:left;font:inherit;font-size:1rem;color:#3b3558;padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.8);transition:.25s}
+  .opt:hover:not(:disabled){transform:translateX(6px);border-color:var(--lavender)}
+  .opt.ok{background:var(--mint);border-color:#5fdca8}
+  .opt.bad{background:var(--rose);border-color:#ff8fc4}
+  .opt:disabled{cursor:default}
+  .why{margin-top:16px;padding:12px 16px;border-radius:16px;background:var(--yellow);color:#3b3558;font-size:.93rem;display:none}
+  .why.on{display:block;animation:pop .35s}
+  .quiz .btn{margin:18px 0 0;display:none}
+  .quiz .btn.on{display:inline-block}
+  .result{text-align:center;display:none}
+  .result.on{display:block;animation:pop .5s}
+  .result .score{font-size:4rem;font-weight:800;background:linear-gradient(90deg,#ff9ec7,#8f8bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .result p{color:var(--ink-soft);margin:8px 0 6px}
+
+  /* Celebration */
+  #confetti{position:fixed;inset:0;z-index:120;pointer-events:none}
+  #win{position:fixed;inset:0;z-index:110;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(59,53,88,.45);backdrop-filter:blur(6px)}
+  #win.on{display:flex}
+  .win-card{max-width:480px;text-align:center;padding:40px 30px;border-radius:36px;background:linear-gradient(160deg,#fff,#ffe9f4 50%,#ebe0ff);color:#3b3558;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:winpop .7s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes winpop{from{opacity:0;transform:scale(.5) rotate(-6deg)}}
+  .win-card .trophy{font-size:5rem;animation:bob 2s ease-in-out infinite;display:inline-block}
+  .win-card h2{font-size:2rem;margin:8px 0 10px;letter-spacing:-1px;background:linear-gradient(90deg,#ff7eb8,#8f8bff,#4fb4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .win-card p{color:#6c6690;line-height:1.55;margin-bottom:8px}
+  .badge{display:inline-block;margin:10px 0 14px;padding:8px 18px;border-radius:999px;font-weight:700;font-size:.9rem;background:var(--yellow);border:2px dashed #ffc58a}
+
+  footer{text-align:center;padding:60px 20px 80px;color:var(--ink-soft)}
+  #top{position:fixed;right:18px;bottom:18px;z-index:60;border:0;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--lavender));font-size:1.3rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s}
+  #top.on{opacity:1;pointer-events:auto}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Reusable SVG definitions -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="gBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb8d9"/><stop offset="1" stop-color="#b9a6ff"/>
+    </linearGradient>
+    <linearGradient id="gGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8f6ff"/><stop offset="1" stop-color="#9fd3ff"/>
+    </linearGradient>
+    <symbol id="auto" viewBox="0 0 200 90">
+      <ellipse class="flame" cx="38" cy="74" rx="18" ry="5" fill="#8fe6ff"/>
+      <ellipse class="flame" cx="150" cy="74" rx="18" ry="5" fill="#8fe6ff"/>
+      <path d="M14 58 Q18 38 54 34 L84 14 Q100 6 124 14 L152 34 Q188 38 190 58 Q192 70 176 70 L26 70 Q10 70 14 58Z" fill="url(#gBody)"/>
+      <path d="M70 34 L92 18 Q104 14 114 18 L136 34Z" fill="url(#gGlass)"/>
+      <line x1="104" y1="17" x2="104" y2="34" stroke="#c9b7ff" stroke-width="3"/>
+      <rect x="28" y="62" width="144" height="5" rx="2.5" fill="#fff" opacity=".55"/>
+      <circle cx="50" cy="72" r="11" fill="#fff4c2" stroke="#ffb8d9" stroke-width="3"/>
+      <circle cx="152" cy="72" r="11" fill="#fff4c2" stroke="#ffb8d9" stroke-width="3"/>
+      <circle cx="182" cy="52" r="5" fill="#fff"/>
+      <rect x="8" y="22" width="26" height="4" rx="2" fill="#ffd1e6"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Generative AI background -->
+<div class="aurora">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div><div class="orb o5"></div>
+</div>
+<canvas id="neural"></canvas>
+<div class="grain"></div>
+<div class="ai-badge"><i></i>Generative neural background · click to send a pulse</div>
+
+<nav>
+  <a href="#home" class="active">Home</a>
+  <a href="#mobility">Mobility</a>
+  <a href="#ai">AI</a>
+  <a href="#world">2046</a>
+  <a href="#pilot">Fly</a>
+  <a href="#future">Timeline</a>
+  <a href="#quiz">Quiz</a>
+  <button id="theme" title="Day / Night">🌙</button>
+</nav>
+
+<header class="hero" id="home">
+  <div class="sky">
+    <div class="sun"></div>
+    <div class="cloud" style="width:160px;height:40px;top:12%;animation-duration:70s"></div>
+    <div class="cloud" style="width:220px;height:50px;top:30%;animation-duration:95s;animation-delay:-30s"></div>
+    <div class="cloud" style="width:130px;height:34px;top:50%;animation-duration:80s;animation-delay:-55s"></div>
+
+    <svg class="car v1" viewBox="0 0 200 90"><use href="#auto"/></svg>
+    <svg class="car v2" viewBox="0 0 200 90"><use href="#auto"/></svg>
+    <svg class="car v3" viewBox="0 0 200 90"><use href="#auto"/></svg>
+
+    <svg class="skyline" viewBox="0 0 1200 300" preserveAspectRatio="none">
+      <g fill="#e6d9ff" opacity=".8">
+        <rect x="20" y="130" width="70" height="170" rx="10"/><rect x="110" y="80" width="60" height="220" rx="30"/>
+        <rect x="260" y="150" width="80" height="150" rx="10"/><rect x="520" y="110" width="70" height="190" rx="12"/>
+        <rect x="760" y="140" width="90" height="160" rx="10"/><rect x="1000" y="90" width="70" height="210" rx="35"/>
+      </g>
+      <g fill="#ffd6e8">
+        <rect x="70" y="170" width="80" height="130" rx="12"/><rect x="180" y="110" width="70" height="190" rx="35"/>
+        <rect x="360" y="60" width="50" height="240" rx="25"/><rect x="430" y="140" width="90" height="160" rx="12"/>
+        <rect x="610" y="170" width="80" height="130" rx="12"/><rect x="860" y="70" width="60" height="230" rx="30"/>
+        <rect x="940" y="160" width="80" height="140" rx="12"/><rect x="1100" y="130" width="80" height="170" rx="12"/>
+      </g>
+      <g fill="#cdf5e1">
+        <rect x="0" y="220" width="1200" height="80"/>
+        <circle cx="300" cy="215" r="26"/><circle cx="700" cy="212" r="30"/><circle cx="1050" cy="216" r="24"/>
+      </g>
+    </svg>
+  </div>
+
+  <h1>Technology<br>2046</h1>
+  <p class="sub">A world where cars fly, AI is our creative partner and cities breathe. <span class="typewriter" id="typer"></span></p>
+  <div>
+    <a href="#mobility" class="btn">Explore the future ✨</a>
+    <a href="#pilot" class="btn alt">Fly a flying car 🚗</a>
+  </div>
+</header>
+
+<main>
+  <section id="mobility">
+    <h2 class="reveal">Air Mobility</h2>
+    <p class="intro reveal">Silent sky lanes, electric vertical-takeoff vehicles and three-dimensional intersections: traffic now plays out in the sky.</p>
+    <div class="grid">
+      <article class="card reveal">
+        <figure class="ai-img" data-prompt="pastel flying car above a futuristic city, soft illustration">
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+            <rect width="320" height="200" fill="#d9ecff"/><circle cx="250" cy="45" r="28" fill="#fff4c2"/>
+            <rect x="20" y="110" width="40" height="90" rx="8" fill="#e3d4ff"/><rect x="70" y="80" width="34" height="120" rx="17" fill="#ffd6e8"/>
+            <rect x="230" y="100" width="46" height="100" rx="8" fill="#cdf5e1"/>
+            <svg x="90" y="50" width="150" height="68" viewBox="0 0 200 90"><use href="#auto"/></svg>
+          </svg>
+          <figcaption>AI image · slot 1</figcaption>
+        </figure>
+        <h3>Flying Taxis</h3>
+        <p>Autonomous eVTOLs booked with a tap, lifting off from rooftops and landing at the foot of your building.</p>
+        <span class="tag t3">eVTOL</span>
+      </article>
+      <article class="card reveal">
+        <figure class="ai-img" data-prompt="glowing pastel sky highway">
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+            <rect width="320" height="200" fill="#ffe2f0"/>
+            <path d="M0 150 Q100 60 320 110" stroke="#fff" stroke-width="10" fill="none" stroke-dasharray="18 14" stroke-linecap="round"/>
+            <path d="M0 175 Q120 100 320 150" stroke="#cfe8ff" stroke-width="8" fill="none" stroke-dasharray="14 12" stroke-linecap="round"/>
+            <svg x="40" y="60" width="90" height="40" viewBox="0 0 200 90"><use href="#auto"/></svg>
+            <svg x="190" y="80" width="80" height="36" viewBox="0 0 200 90"><use href="#auto"/></svg>
+          </svg>
+          <figcaption>AI image · slot 2</figcaption>
+        </figure>
+        <h3>Sky Highways</h3>
+        <p>Digital lanes at several altitudes, managed in real time by an AI that avoids jams and collisions.</p>
+        <span class="tag t1">3D traffic</span>
+      </article>
+      <article class="card reveal">
+        <figure class="ai-img" data-prompt="pastel rooftop solar charging station">
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+            <rect width="320" height="200" fill="#cdf5e1"/>
+            <circle cx="60" cy="50" r="30" fill="#fff4c2"/>
+            <rect x="30" y="140" width="260" height="60" rx="14" fill="#e3d4ff"/>
+            <rect x="80" y="125" width="160" height="16" rx="8" fill="#fff"/>
+            <svg x="105" y="82" width="110" height="50" viewBox="0 0 200 90"><use href="#auto"/></svg>
+          </svg>
+          <figcaption>AI image · slot 3</figcaption>
+        </figure>
+        <h3>Solar Hubs</h3>
+        <p>Rooftops become pocket airports: wireless charging, solar panels and solid-state batteries.</p>
+        <span class="tag t2">Clean energy</span>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="stats">
+      <div class="stat reveal"><b data-n="92" data-suf="%">0</b><span>renewable energy in cities</span></div>
+      <div class="stat reveal"><b data-n="12" data-suf=" min">0</b><span>to cross a metropolis</span></div>
+      <div class="stat reveal"><b data-n="0" data-suf=" CO₂">0</b><span>local emissions</span></div>
+      <div class="stat reveal"><b data-n="3500" data-suf="+">0</b><span>active air lanes</span></div>
+    </div>
+  </section>
+
+  <section id="ai">
+    <h2 class="reveal">Artificial Intelligence</h2>
+    <p class="intro reveal">Personal assistants, predictive medicine, generative architecture: AI is no longer just a tool, it's a creative partner.</p>
+    <div class="grid">
+      <article class="card reveal"><div style="font-size:2.6rem">🧠</div><h3>Tailored Assistants</h3><p>An AI that learns your habits, anticipates your needs and orchestrates your day without ever being intrusive.</p><span class="tag t5">Personalization</span></article>
+      <article class="card reveal"><div style="font-size:2.6rem">🩺</div><h3>Predictive Health</h3><p>Discreet sensors catch weak signals and suggest prevention long before symptoms appear.</p><span class="tag t2">Prevention</span></article>
+      <article class="card reveal"><div style="font-size:2.6rem">🎨</div><h3>Generative Creativity</h3><p>Music, images, architecture: artists dialogue with AI to invent forms never seen before.</p><span class="tag t1">Art &amp; design</span></article>
+      <article class="card reveal"><div style="font-size:2.6rem">🌱</div><h3>Living Cities</h3><p>Water, energy, waste, light: a digital twin tunes every street to cut waste.</p><span class="tag t4">Smart city</span></article>
+      <article class="card reveal"><div style="font-size:2.6rem">🤖</div><h3>Companion Robots</h3><p>Home care, gardening, learning: gentle, safe and truly useful robots for everyday life.</p><span class="tag t6">Robotics</span></article>
+      <article class="card reveal"><div style="font-size:2.6rem">🛰️</div><h3>Internet Everywhere</h3><p>Satellite constellations connect every village, every ocean and every flying vehicle.</p><span class="tag t3">Connectivity</span></article>
+    </div>
+
+    <h3 class="reveal" style="margin:60px 0 18px;text-align:center;font-size:1.6rem">Chat with the AI of the future 💬</h3>
+    <div class="chat reveal">
+      <div class="thread" id="thread"><div class="msg ai">Hello! I'm AERIA, the city assistant of 2046. Ask me anything 🌸</div></div>
+      <div class="suggest">
+        <button>How does a flying car work?</button>
+        <button>Is it safe?</button>
+        <button>What about energy?</button>
+      </div>
+      <form id="chatForm"><input id="chatInput" placeholder="Your question…" autocomplete="off"><button class="btn" type="submit">Send</button></form>
+    </div>
+  </section>
+
+  <section id="world">
+    <h2 class="reveal">Inside 2046</h2>
+    <p class="intro reveal">The revolution did not arrive with a bang. It arrived quietly, one gentle upgrade at a time, until one morning the world simply felt kinder. Come and spend a day there.</p>
+
+    <div class="tabs reveal" role="tablist" aria-label="A day in 2046">
+      <button role="tab" aria-selected="true" data-d="0">🌅 Dawn</button>
+      <button role="tab" aria-selected="false" data-d="1">☀️ Noon</button>
+      <button role="tab" aria-selected="false" data-d="2">🌇 Dusk</button>
+      <button role="tab" aria-selected="false" data-d="3">🌌 Night</button>
+    </div>
+    <div class="reveal">
+      <div class="day on"><div class="big">🌅</div><div><h3>06:12 · The city wakes up softly</h3><p>No alarm clock. AERIA reads your sleep cycle and lets the window glow rose-gold at your lightest moment of sleep. Fresh bread is already printed by the kitchen from local flour, the balcony garden has watered itself, and your flying car has finished its night charge on the sunrise.</p></div></div>
+      <div class="day"><div class="big">☀️</div><div><h3>12:30 · Lunch among the clouds</h3><p>Your office is wherever you are: a holographic desk unfolds in a sky-park hovering above the river. Colleagues from three continents sit across from you as light-sculptures, with real eye contact and live translation in your own voice. Lunch is a vertical-farm salad picked 40 seconds ago.</p></div></div>
+      <div class="day"><div class="big">🌇</div><div><h3>18:45 · The sky-lane rush hour</h3><p>Thousands of pastel vehicles glide in perfect formation, like starlings. Nobody honks and nobody is late: the traffic AI shifts lanes ten minutes before a jam could exist. On the way home you pass a hanging garden where a school class plants trees on a skyscraper.</p></div></div>
+      <div class="day"><div class="big">🌌</div><div><h3>22:00 · The city dreams</h3><p>Streetlights dim as the stars return: cities adapted their glow so the Milky Way is visible again. Memory Gardens bloom in the squares, where holographic trees replay the stories of the neighbourhood. Somewhere over the ocean, a lonely whale hears a reply for the very first time.</p></div></div>
+    </div>
+
+    <h3 class="reveal" style="margin:64px 0 22px;font-size:1.7rem">Six wonders of the 2046 revolution ✨</h3>
+    <div class="grid">
+      <article class="card reveal"><div style="font-size:2.6rem">⛅</div><h3>Weather Weavers</h3><p>Fleets of tiny solar drones nudge clouds to gently water farmland, cool heatwave streets and tuck storms safely out to sea. The weather forecast became a weather menu.</p><span class="tag t3">Climate tech</span></article>
+      <article class="card reveal"><div style="font-size:2.6rem">🌳</div><h3>Memory Gardens</h3><p>Holographic trees grow in town squares, each leaf holding a story, a song or a recipe from the community. Walk beneath them and your grandmother's laugh rustles in the branches.</p><span class="tag t5">Culture</span></article>
+      <article class="card reveal"><div style="font-size:2.6rem">🐋</div><h3>Ocean Interpreters</h3><p>Hydrophone networks and AI decode the songs of whales and dolphins well enough to say hello. Shipping lanes now bend politely around nurseries.</p><span class="tag t2">Nature</span></article>
+      <article class="card reveal"><div style="font-size:2.6rem">🏫</div><h3>Holo-Classrooms</h3><p>Students walk through ancient Rome, shrink into a living cell or fly inside a volcano. Every lesson adapts to how each child's curiosity moves, so nobody gets left behind.</p><span class="tag t4">Education</span></article>
+      <article class="card reveal"><div style="font-size:2.6rem">🏗️</div><h3>Grown Buildings</h3><p>Towers are cultivated from living bio-materials, not poured. They heal their own cracks, drink the smog and shift their leaves to follow the sun.</p><span class="tag t1">Bio-architecture</span></article>
+      <article class="card reveal"><div style="font-size:2.6rem">🎈</div><h3>Zero-G Parks</h3><p>Anti-gravity fields turn playgrounds into floating wonderlands. Grandparents and toddlers play sky-tag together, and wheelchairs become wings.</p><span class="tag t6">Leisure</span></article>
+    </div>
+    <p class="note reveal">A work of imagination: a pastel daydream about where technology could take us, not a prediction.</p>
+  </section>
+
+  <section id="pilot">
+    <h2 class="reveal">Fly Your Own Flying Car</h2>
+    <p class="intro reveal">Move your mouse (or finger) to steer, or use the arrow keys / WASD. Catch the stars!</p>
+    <div class="arena reveal" id="arena">
+      <div class="hud"><span>⭐ <b id="score">0</b></span><span>⚡ Speed <b id="speed">0</b></span></div>
+      <svg id="myCar" viewBox="0 0 200 90"><use href="#auto"/></svg>
+    </div>
+    <p class="hint">Tip: hold the Space bar for turbo mode ⚡</p>
+  </section>
+
+  <section id="future">
+    <h2 class="reveal">An Imaginary Timeline</h2>
+    <p class="intro reveal">A science-fiction journey, step by step, toward a fully connected city.</p>
+    <div class="timeline">
+      <div class="milestone reveal"><small>2030</small><h4>The first flying taxis</h4><p>Short hops between airports and city centers, with a pilot on board.</p></div>
+      <div class="milestone reveal"><small>2036</small><h4>Full autonomy</h4><p>No more pilot: AI handles routes, weather and safety.</p></div>
+      <div class="milestone reveal"><small>2041</small><h4>The family flying car</h4><p>It parks on your balcony and recharges in the sun.</p></div>
+      <div class="milestone reveal"><small>2046</small><h4>Three-dimensional cities</h4><p>Roads, sky lanes and hanging gardens become one.</p></div>
+    </div>
+  </section>
+  <section id="quiz">
+    <h2 class="reveal">Test Your Future IQ 🧩</h2>
+    <p class="intro reveal">Five questions about everything you just read. Get all five right to earn your Sky Pilot licence.</p>
+    <div class="quiz reveal" id="quiz-box">
+      <div id="qplay">
+        <div class="qtop"><span id="qcount">Question 1 / 5</span><span>⭐ <b id="qscore">0</b></span></div>
+        <div class="bar"><i id="qbar"></i></div>
+        <h3 id="qtext"></h3>
+        <div class="opts" id="qopts"></div>
+        <div class="why" id="qwhy"></div>
+        <button class="btn on" id="qnext" style="display:none">Next →</button>
+      </div>
+      <div class="result" id="qresult">
+        <div style="font-size:4rem" id="qemoji">🎯</div>
+        <div class="score" id="qfinal">0/5</div>
+        <p id="qmsg"></p>
+        <button class="btn" id="qretry" style="display:inline-block">Try again 🔄</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Made with 💖, pastel colors and a little science fiction.</p>
+  <p style="margin-top:8px;font-size:.85rem">Tip: add <code>data-src="my-ai-image.jpg"</code> to a <code>&lt;figure class="ai-img"&gt;</code> tag to replace the illustration with your own AI image.</p>
+</footer>
+
+<canvas id="confetti"></canvas>
+<div id="win" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+  <div class="win-card">
+    <div class="trophy">🏆</div>
+    <h2 id="winTitle">Congratulations, Sky Pilot!</h2>
+    <p>Perfect score: <b>5 / 5</b>! You know the world of 2046 like the back of your rotor.</p>
+    <div class="badge">🪪 Certified Sky Pilot · Class 2046</div>
+    <p>The sky lanes are open to you. Clear skies and soft landings! 🌈</p>
+    <button class="btn" id="winClose">Keep exploring ✨</button>
+  </div>
+</div>
+
+<button id="top" aria-label="Back to top">↑</button>
+
+<script>
+/* ===== Day / night theme ===== */
+const themeBtn = document.getElementById('theme');
+themeBtn.addEventListener('click',()=>{
+  document.body.classList.toggle('night');
+  themeBtn.textContent = document.body.classList.contains('night') ? '☀️' : '🌙';
+});
+
+/* ===== Typewriter ===== */
+const phrases = ["Welcome to 2046.","The sky is the new road.","AI dreams in pastel.","Ready for takeoff?"];
+let pi = 0, ci = 0, erasing = false;
+const typer = document.getElementById('typer');
+(function type(){
+  const w = phrases[pi];
+  typer.textContent = w.slice(0,ci);
+  if(!erasing && ci < w.length){ ci++; setTimeout(type,70); }
+  else if(!erasing){ erasing = true; setTimeout(type,1400); }
+  else if(ci > 0){ ci--; setTimeout(type,35); }
+  else { erasing = false; pi = (pi+1)%phrases.length; setTimeout(type,300); }
+})();
+
+/* ===== Generative neural-network background ===== */
+const cv = document.getElementById('neural'), ctx = cv.getContext('2d');
+let W, H, nodes = [], pulses = [], ripples = [];
+const colors = ['#ff8fc4','#a58bff','#6cc0ff','#5fdca8','#ffb56b'];
+const mouse = {x:-999,y:-999};
+const LINK = 150;
+function resize(){
+  W = cv.width = innerWidth; H = cv.height = innerHeight;
+  const count = Math.max(40, Math.min(110, Math.floor(W*H/17000)));
+  nodes = Array.from({length:count},(_,i)=>({
+    x:Math.random()*W, y:Math.random()*H,
+    vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35,
+    r:Math.random()*2.6+1.4, c:colors[i%colors.length], glow:0
+  }));
+}
+addEventListener('resize',resize); resize();
+addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
+addEventListener('click',e=>{
+  ripples.push({x:e.clientX,y:e.clientY,r:0,c:colors[Math.floor(Math.random()*colors.length)]});
+  // send pulses from the nearest nodes
+  nodes.map(n=>({n,d:Math.hypot(n.x-e.clientX,n.y-e.clientY)})).sort((a,b)=>a.d-b.d).slice(0,4).forEach(o=>{
+    o.n.glow = 1; spawnPulses(o.n, 3);
+  });
+});
+function neighbors(n){
+  const out = [];
+  for(const m of nodes){ if(m!==n){ const d = Math.hypot(n.x-m.x,n.y-m.y); if(d<LINK) out.push(m); } }
+  return out;
+}
+function spawnPulses(n,k){
+  const nb = neighbors(n);
+  for(let i=0;i<k && nb.length;i++){
+    const t = nb[Math.floor(Math.random()*nb.length)];
+    pulses.push({a:n,b:t,t:0,s:.015+Math.random()*.02,c:n.c,hops:3});
+  }
+}
+setInterval(()=>{ if(nodes.length) spawnPulses(nodes[Math.floor(Math.random()*nodes.length)],1); },380);
+
+function frame(){
+  ctx.clearRect(0,0,W,H);
+  const dark = document.body.classList.contains('night');
+  // move nodes
+  for(const n of nodes){
+    n.x += n.vx; n.y += n.vy;
+    if(n.x<-20) n.x = W+20; if(n.x>W+20) n.x = -20;
+    if(n.y<-20) n.y = H+20; if(n.y>H+20) n.y = -20;
+    const dx = n.x-mouse.x, dy = n.y-mouse.y, d = Math.hypot(dx,dy);
+    if(d<140 && d>0){ n.x += dx/d*1.6; n.y += dy/d*1.6; n.glow = Math.max(n.glow,.6); }
+    n.glow *= .96;
+  }
+  // links
+  ctx.lineWidth = 1;
+  for(let i=0;i<nodes.length;i++){
+    for(let j=i+1;j<nodes.length;j++){
+      const a = nodes[i], b = nodes[j], d = Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<LINK){
+        const g = ctx.createLinearGradient(a.x,a.y,b.x,b.y);
+        g.addColorStop(0,a.c); g.addColorStop(1,b.c);
+        ctx.strokeStyle = g;
+        ctx.globalAlpha = (1-d/LINK)*(dark?.5:.4);
+        ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+      }
+    }
+  }
+  // nodes with glow
+  for(const n of nodes){
+    ctx.globalAlpha = .85;
+    ctx.shadowBlur = 8 + n.glow*28; ctx.shadowColor = n.c;
+    ctx.fillStyle = n.c;
+    ctx.beginPath(); ctx.arc(n.x,n.y,n.r+n.glow*3,0,Math.PI*2); ctx.fill();
+  }
+  ctx.shadowBlur = 0;
+  // pulses travelling along links (signals hopping from neuron to neuron)
+  for(let i=pulses.length-1;i>=0;i--){
+    const p = pulses[i]; p.t += p.s;
+    const x = p.a.x+(p.b.x-p.a.x)*p.t, y = p.a.y+(p.b.y-p.a.y)*p.t;
+    ctx.globalAlpha = 1; ctx.shadowBlur = 16; ctx.shadowColor = p.c;
+    ctx.fillStyle = dark ? '#fff' : p.c;
+    ctx.beginPath(); ctx.arc(x,y,3.2,0,Math.PI*2); ctx.fill();
+    ctx.shadowBlur = 0;
+    if(p.t>=1){
+      p.b.glow = 1;
+      if(p.hops>0){ const nb = neighbors(p.b); if(nb.length){ pulses.push({a:p.b,b:nb[Math.floor(Math.random()*nb.length)],t:0,s:p.s,c:p.b.c,hops:p.hops-1}); } }
+      pulses.splice(i,1);
+    }
+  }
+  if(pulses.length>160) pulses.splice(0,pulses.length-160);
+  // ripples
+  for(let i=ripples.length-1;i>=0;i--){
+    const r = ripples[i]; r.r += 5;
+    ctx.globalAlpha = Math.max(0,1-r.r/420); ctx.strokeStyle = r.c; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(r.x,r.y,r.r,0,Math.PI*2); ctx.stroke();
+    if(r.r>420) ripples.splice(i,1);
+  }
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(frame);
+}
+frame();
+
+/* ===== Scroll reveal + counters ===== */
+const io = new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      const n = e.target.querySelector('[data-n]');
+      if(n && !n.dataset.done){ n.dataset.done = 1; countUp(n); }
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+function countUp(el){
+  const target = +el.dataset.n, suf = el.dataset.suf || '', t0 = performance.now(), dur = 1600;
+  (function step(t){
+    const k = Math.min((t-t0)/dur,1), v = Math.round(target*(1-Math.pow(1-k,3)));
+    el.textContent = v.toLocaleString('en-US') + suf;
+    if(k<1) requestAnimationFrame(step);
+  })(t0);
+}
+
+/* ===== 3D tilt cards ===== */
+document.querySelectorAll('.card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX-r.left)/r.width-.5, y = (e.clientY-r.top)/r.height-.5;
+    card.style.transform = `perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`;
+  });
+  card.addEventListener('mouseleave',()=>card.style.transform='');
+});
+
+/* ===== AI images: swap illustration if data-src is provided ===== */
+document.querySelectorAll('figure.ai-img[data-src]').forEach(f=>{
+  const img = new Image();
+  img.alt = f.dataset.prompt || 'AI image';
+  img.onload = ()=>{ const s = f.querySelector('svg'); if(s) s.replaceWith(img); };
+  img.src = f.dataset.src;
+});
+
+/* ===== Active nav + back to top ===== */
+const links = [...document.querySelectorAll('nav a')];
+const secs = links.map(a=>document.querySelector(a.getAttribute('href')));
+const topBtn = document.getElementById('top');
+addEventListener('scroll',()=>{
+  const y = scrollY + innerHeight/3;
+  secs.forEach((s,i)=>{ if(s && s.offsetTop <= y){ links.forEach(l=>l.classList.remove('active')); links[i].classList.add('active'); } });
+  topBtn.classList.toggle('on', scrollY > 500);
+});
+topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+
+/* ===== Mini-game: flying car ===== */
+const arena = document.getElementById('arena'), myCar = document.getElementById('myCar');
+const elScore = document.getElementById('score'), elSpeed = document.getElementById('speed');
+let tx = 0, ty = 0, cx = 0, cy = 0, score = 0, turbo = false;
+const keys = {};
+function initPos(){ const r = arena.getBoundingClientRect(); tx = cx = r.width/2; ty = cy = r.height/2; }
+initPos(); addEventListener('resize',initPos);
+arena.addEventListener('mousemove',e=>{ const r = arena.getBoundingClientRect(); tx = e.clientX-r.left; ty = e.clientY-r.top; });
+arena.addEventListener('touchmove',e=>{ const r = arena.getBoundingClientRect(), t = e.touches[0]; tx = t.clientX-r.left; ty = t.clientY-r.top; e.preventDefault(); },{passive:false});
+addEventListener('keydown',e=>{
+  keys[e.key.toLowerCase()] = true;
+  if(e.code==='Space'){ turbo = true; if(document.activeElement===document.body) e.preventDefault(); }
+});
+addEventListener('keyup',e=>{ keys[e.key.toLowerCase()] = false; if(e.code==='Space') turbo = false; });
+
+function newStar(){
+  const s = document.createElement('div');
+  s.className = 'star'; s.textContent = ['⭐','🌟','💫','✨'][Math.floor(Math.random()*4)];
+  s.style.left = Math.random()*(arena.clientWidth-50)+'px';
+  s.style.top = (Math.random()*(arena.clientHeight-120)+60)+'px';
+  s.style.animationDelay = (Math.random()*2)+'s';
+  arena.appendChild(s);
+}
+for(let i=0;i<6;i++) newStar();
+
+(function game(){
+  const v = turbo ? 14 : 7;
+  if(keys['arrowleft']||keys['a']) tx -= v;
+  if(keys['arrowright']||keys['d']) tx += v;
+  if(keys['arrowup']||keys['w']) ty -= v;
+  if(keys['arrowdown']||keys['s']) ty += v;
+  tx = Math.max(40,Math.min(arena.clientWidth-40,tx));
+  ty = Math.max(40,Math.min(arena.clientHeight-30,ty));
+  const dx = (tx-cx)*(turbo?.25:.12), dy = (ty-cy)*(turbo?.25:.12);
+  cx += dx; cy += dy;
+  const tilt = Math.max(-18,Math.min(18,dx*1.6)), flip = dx < -0.4 ? -1 : 1;
+  myCar.style.left = cx+'px'; myCar.style.top = cy+'px';
+  myCar.style.transform = `translate(-50%,-50%) scaleX(${flip}) rotate(${tilt*flip}deg)`;
+  elSpeed.textContent = Math.round(Math.hypot(dx,dy)*30);
+  arena.querySelectorAll('.star').forEach(s=>{
+    const ex = s.offsetLeft+17-cx, ey = s.offsetTop+17-cy;
+    if(Math.hypot(ex,ey) < 60){ s.remove(); score++; elScore.textContent = score; newStar(); }
+  });
+  requestAnimationFrame(game);
+})();
+
+/* ===== AI chat (scripted replies) ===== */
+const thread = document.getElementById('thread'), chatInput = document.getElementById('chatInput');
+const replies = [
+  {re:/safe|danger|crash|accident|secur/i, a:"Every vehicle has ballistic parachutes and redundant rotors, and talks to every other vehicle 100 times per second. Statistically, it's safer than driving on the ground 🛡️"},
+  {re:/energy|battery|charg|solar|power|fuel/i, a:"Solid-state batteries and wireless charging on solar rooftops. Ten minutes is enough for 200 km ☀️🔋"},
+  {re:/price|cost|how much|cheap|afford|expensive/i, a:"In 2046 most people subscribe instead of buying: about the price of a transit pass, with the sky as a bonus 💸"},
+  {re:/\b(hello|hi|hey)\b/i, a:"Hey there! Ready for takeoff? ✈️"},
+  {re:/\bai\b|intelligen|robot/i, a:"I'm a demo AI: I don't predict anything real, but I love imagining tomorrow 🌈"},
+  {re:/work|fly|flight|how|lift|rotor/i, a:"Eight electric rotors, an AI brain and 360° sensors: it lifts off vertically, then follows a sky lane calculated just for you 🚁"}
+];
+function addMsg(text,who){ const d = document.createElement('div'); d.className = 'msg '+who; d.textContent = text; thread.appendChild(d); thread.scrollTop = thread.scrollHeight; return d; }
+function answer(q){
+  addMsg(q,'me');
+  const hit = replies.find(r=>r.re.test(q));
+  const dots = addMsg('…','ai');
+  setTimeout(()=>{ dots.textContent = hit ? hit.a : "Great question! In the future, anything is possible… try asking about safety, energy or price 🌸"; thread.scrollTop = thread.scrollHeight; },700);
+}
+document.getElementById('chatForm').addEventListener('submit',e=>{ e.preventDefault(); const q = chatInput.value.trim(); if(q){ answer(q); chatInput.value=''; } });
+document.querySelectorAll('.suggest button').forEach(b=>b.addEventListener('click',()=>answer(b.textContent)));
+
+/* ===== A day in 2046 tabs ===== */
+const dayTabs = [...document.querySelectorAll('.tabs button')], dayPanels = [...document.querySelectorAll('.day')];
+dayTabs.forEach(b=>b.addEventListener('click',()=>{
+  const i = +b.dataset.d;
+  dayTabs.forEach((t,k)=>t.setAttribute('aria-selected', k===i));
+  dayPanels.forEach((d,k)=>d.classList.toggle('on', k===i));
+}));
+
+/* ===== Quiz ===== */
+const QUIZ = [
+  {q:"How do the flying taxis of 2046 take off?", o:["Vertically, from rooftops (eVTOL)","From long airport runways","With a catapult","They only glide down from hills"], a:0,
+   why:"eVTOL means electric Vertical Take-Off and Landing: they lift off from rooftops and land at the foot of your building."},
+  {q:"What share of the energy used in cities is renewable?", o:["52%","72%","92%","100%"], a:2,
+   why:"92% of city energy is renewable, with solar rooftops and solid-state batteries doing much of the work."},
+  {q:"What is the name of the city assistant AI in the chat?", o:["NOVA","AERIA","ORION","LUMI"], a:1,
+   why:"AERIA, the city assistant of 2046, is happy to answer questions about safety, energy and price."},
+  {q:"How far can a flying car travel after a 10-minute charge?", o:["20 km","80 km","200 km","2,000 km"], a:2,
+   why:"Solid-state batteries and wireless solar charging give about 200 km for just ten minutes."},
+  {q:"In the timeline, when does full autonomy arrive, with no pilot on board?", o:["2030","2036","2041","2046"], a:1,
+   why:"In 2036 the AI takes over routes, weather and safety. In 2030 the first taxis still carried a pilot."}
+];
+let qi = 0, qs = 0;
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+function showQ(){
+  const d = QUIZ[qi];
+  $('qcount').textContent = `Question ${qi+1} / ${QUIZ.length}`;
+  $('qscore').textContent = qs;
+  $('qbar').style.width = (qi/QUIZ.length*100)+'%';
+  $('qtext').textContent = d.q;
+  $('qwhy').classList.remove('on'); $('qnext').style.display = 'none';
+  const box = $('qopts'); box.innerHTML = '';
+  shuffle(d.o.map((t,i)=>({t,ok:i===d.a}))).forEach(op=>{
+    const b = document.createElement('button');
+    b.className = 'opt'; b.textContent = op.t;
+    b.addEventListener('click',()=>{
+      [...box.children].forEach(x=>x.disabled = true);
+      if(op.ok){ b.classList.add('ok'); qs++; $('qscore').textContent = qs; }
+      else { b.classList.add('bad'); [...box.children].find(x=>x.textContent===d.o[d.a]).classList.add('ok'); }
+      $('qwhy').textContent = (op.ok ? '✅ Correct! ' : '💡 Not quite. ') + d.why;
+      $('qwhy').classList.add('on');
+      $('qnext').textContent = qi===QUIZ.length-1 ? 'See my result 🎉' : 'Next →';
+      $('qnext').style.display = 'inline-block';
+    });
+    box.appendChild(b);
+  });
+}
+function finishQuiz(){
+  $('qplay').style.display = 'none';
+  $('qresult').classList.add('on');
+  $('qfinal').textContent = `${qs}/${QUIZ.length}`;
+  const perfect = qs===QUIZ.length;
+  $('qemoji').textContent = perfect ? '🏆' : qs>=3 ? '🌟' : '🌱';
+  $('qmsg').textContent = perfect ? 'Flawless! Your Sky Pilot licence is ready.'
+    : qs>=3 ? 'So close! Re-read the sections above and try for a perfect 5/5.'
+    : 'A good start! Scroll back up, explore the future a bit more, then try again.';
+  if(perfect) celebrate();
+}
+$('qnext').addEventListener('click',()=>{ qi++; qi<QUIZ.length ? showQ() : finishQuiz(); });
+$('qretry').addEventListener('click',()=>{ qi = 0; qs = 0; $('qresult').classList.remove('on'); $('qplay').style.display = ''; showQ(); });
+showQ();
+
+/* ===== Celebration ===== */
+const cf = $('confetti'), cctx = cf.getContext('2d');
+let bits = [], cfRun = false;
+function celebrate(){
+  $('win').classList.add('on'); $('winClose').focus();
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  cf.width = innerWidth; cf.height = innerHeight;
+  const cols = ['#ff8fc4','#a58bff','#6cc0ff','#5fdca8','#ffb56b','#ffe27a'];
+  for(let i=0;i<220;i++) bits.push({x:Math.random()*cf.width,y:-20-Math.random()*cf.height*.6,w:6+Math.random()*8,h:8+Math.random()*10,
+    vx:(Math.random()-.5)*3,vy:2+Math.random()*4,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[i%cols.length]});
+  if(!cfRun){ cfRun = true; (function tick(){
+    cctx.clearRect(0,0,cf.width,cf.height);
+    bits.forEach(b=>{ b.x+=b.vx; b.y+=b.vy; b.r+=b.vr; cctx.save(); cctx.translate(b.x,b.y); cctx.rotate(b.r); cctx.fillStyle=b.c; cctx.fillRect(-b.w/2,-b.h/2,b.w,b.h); cctx.restore(); });
+    bits = bits.filter(b=>b.y<cf.height+30);
+    if(bits.length){ requestAnimationFrame(tick); } else { cfRun = false; cctx.clearRect(0,0,cf.width,cf.height); }
+  })(); }
+}
+$('winClose').addEventListener('click',()=>$('win').classList.remove('on'));
+$('win').addEventListener('click',e=>{ if(e.target===$('win')) $('win').classList.remove('on'); });
+addEventListener('keydown',e=>{ if(e.key==='Escape') $('win').classList.remove('on'); });
+</script>
+</body>
+</html>

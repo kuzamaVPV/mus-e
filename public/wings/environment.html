@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Environment 2026–2036: A Decade to Act</title>
+<link rel="stylesheet" href="environment.css">
+</head>
+<body>
+
+<!-- ============ ICON SPRITE (realistic SVG logos, reused with <use>) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gSun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde047"/><stop offset="1" stop-color="#f97316"/></linearGradient>
+    <linearGradient id="gDrop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
+    <linearGradient id="gFlame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#dc2626"/><stop offset="1" stop-color="#fb923c"/></linearGradient>
+    <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86efac"/><stop offset="1" stop-color="#15803d"/></linearGradient>
+    <linearGradient id="gBolt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde047"/><stop offset="1" stop-color="#eab308"/></linearGradient>
+    <radialGradient id="gOcean" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".6" stop-color="#0284c7"/><stop offset="1" stop-color="#0c4a6e"/></radialGradient>
+  </defs>
+
+  <symbol id="i-logo" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="30" fill="url(#gOcean)"/>
+    <path d="M14 46C14 22 30 10 52 12C52 36 40 50 14 46Z" fill="url(#gLeaf)" stroke="#fff" stroke-width="1.5"/>
+    <path d="M16 44C28 34 38 26 48 16" stroke="#fff" stroke-width="2" fill="none" opacity=".75"/>
+  </symbol>
+
+  <symbol id="i-sun" viewBox="0 0 64 64">
+    <path d="M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="32" cy="32" r="14" fill="url(#gSun)"/>
+    <circle cx="27" cy="27" r="5" fill="#fff" opacity=".4"/>
+  </symbol>
+
+  <symbol id="i-drop" viewBox="0 0 64 64">
+    <path d="M32 5C32 5 12 28 12 41a20 20 0 0 0 40 0C52 28 32 5 32 5Z" fill="url(#gDrop)"/>
+    <path d="M23 40C23 33 27 28 30 23" stroke="#fff" stroke-width="3.5" fill="none" opacity=".65" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="i-flame" viewBox="0 0 64 64">
+    <path d="M32 4C34 18 48 24 48 40a16 16 0 0 1-32 0c0-8 4-12 6-18 4 6 6 6 6 2 0-8 2-14 4-20Z" fill="url(#gFlame)"/>
+    <path d="M32 30C34 38 40 40 40 47a8 8 0 0 1-16 0c0-5 4-7 5-11 1 2 2 2 3-6Z" fill="#fde047"/>
+  </symbol>
+
+  <symbol id="i-recycle" viewBox="0 0 64 64">
+    <g fill="none" stroke="#16a34a" stroke-width="6" stroke-linecap="round">
+      <path d="M52 32A20 20 0 0 1 32 52"/>
+      <path d="M52 32A20 20 0 0 1 32 52" transform="rotate(120 32 32)"/>
+      <path d="M52 32A20 20 0 0 1 32 52" transform="rotate(240 32 32)"/>
+    </g>
+    <g fill="#15803d">
+      <path d="M32 42L32 62L20 52Z"/>
+      <path d="M32 42L32 62L20 52Z" transform="rotate(120 32 32)"/>
+      <path d="M32 42L32 62L20 52Z" transform="rotate(240 32 32)"/>
+    </g>
+  </symbol>
+
+  <symbol id="i-thermo" viewBox="0 0 64 64">
+    <rect x="26" y="5" width="12" height="40" rx="6" fill="#fff" stroke="#64748b" stroke-width="3"/>
+    <circle cx="32" cy="49" r="11" fill="#ef4444" stroke="#64748b" stroke-width="3"/>
+    <rect x="29.5" y="18" width="5" height="30" rx="2.5" fill="#ef4444"/>
+    <path d="M42 14h6M42 22h4M42 30h6" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="i-bolt" viewBox="0 0 64 64">
+    <path d="M37 3L13 37h15l-4 24 27-37H35Z" fill="url(#gBolt)" stroke="#ca8a04" stroke-width="2" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="i-tree" viewBox="0 0 64 64">
+    <rect x="29" y="38" width="6" height="22" rx="2" fill="#92400e"/>
+    <circle cx="20" cy="36" r="12" fill="#16a34a"/>
+    <circle cx="44" cy="36" r="12" fill="#15803d"/>
+    <circle cx="32" cy="24" r="16" fill="url(#gLeaf)"/>
+  </symbol>
+
+  <symbol id="i-calendar" viewBox="0 0 64 64">
+    <rect x="8" y="12" width="48" height="46" rx="6" fill="#fff" stroke="#64748b" stroke-width="3"/>
+    <path d="M8 18a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v6H8Z" fill="#ef4444"/>
+    <path d="M20 6v10M44 6v10" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#64748b"><rect x="15" y="31" width="8" height="6" rx="1"/><rect x="28" y="31" width="8" height="6" rx="1"/><rect x="41" y="31" width="8" height="6" rx="1"/><rect x="15" y="43" width="8" height="6" rx="1"/><rect x="28" y="43" width="8" height="6" rx="1"/></g>
+  </symbol>
+
+  <symbol id="i-quiz" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="28" fill="url(#gDrop)"/>
+    <path d="M24 25a8 8 0 1 1 11 7.4c-2.2 1.2-3 2.4-3 5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="32" cy="46" r="3.2" fill="#fff"/>
+  </symbol>
+
+  <symbol id="i-tn" viewBox="0 0 90 60">
+    <rect width="90" height="60" rx="6" fill="#e70013"/>
+    <circle cx="45" cy="30" r="17" fill="#fff"/>
+    <circle cx="45" cy="30" r="13" fill="#e70013"/>
+    <circle cx="48" cy="30" r="10.5" fill="#fff"/>
+    <polygon fill="#e70013" points="49.5,24 50.9,28.1 55.2,28.1 51.8,30.7 53,34.9 49.5,32.4 46,34.9 47.2,30.7 43.8,28.1 48.1,28.1"/>
+  </symbol>
+</svg>
+
+<!-- ============ ANIMATED THEME BACKGROUND ============ -->
+<div class="bg" aria-hidden="true">
+  <div class="sky"></div>
+  <div class="sun"></div>
+
+  <div class="cloud" style="top:10%;--t:80s;--w:-20s"></div>
+  <div class="cloud" style="top:26%;--t:110s;--w:-60s;transform:scale(.7)"></div>
+  <div class="cloud" style="top:48%;--t:95s;--w:-5s;transform:scale(1.1)"></div>
+  <div class="cloud" style="top:70%;--t:130s;--w:-90s;transform:scale(.8)"></div>
+
+  <svg class="bird" style="top:18%;--t:30s;--w:0s" viewBox="0 0 40 20"><path d="M0 10Q10 0 20 10Q30 0 40 10"/></svg>
+  <svg class="bird" style="top:34%;--t:42s;--w:-14s;width:32px" viewBox="0 0 40 20"><path d="M0 10Q10 0 20 10Q30 0 40 10"/></svg>
+  <svg class="bird" style="top:12%;--t:55s;--w:-30s;width:26px" viewBox="0 0 40 20"><path d="M0 10Q10 0 20 10Q30 0 40 10"/></svg>
+
+  <span class="leaf" style="--x:4%;--s:18px;--d:16s;--w:0s"></span>
+  <span class="leaf" style="--x:12%;--s:26px;--d:21s;--w:-6s"></span>
+  <span class="leaf" style="--x:20%;--s:16px;--d:14s;--w:-3s"></span>
+  <span class="leaf" style="--x:29%;--s:22px;--d:19s;--w:-11s"></span>
+  <span class="leaf" style="--x:37%;--s:30px;--d:24s;--w:-8s"></span>
+  <span class="leaf" style="--x:45%;--s:18px;--d:17s;--w:-1s"></span>
+  <span class="leaf" style="--x:53%;--s:24px;--d:22s;--w:-15s"></span>
+  <span class="leaf" style="--x:61%;--s:16px;--d:15s;--w:-9s"></span>
+  <span class="leaf" style="--x:69%;--s:28px;--d:26s;--w:-4s"></span>
+  <span class="leaf" style="--x:77%;--s:20px;--d:18s;--w:-13s"></span>
+  <span class="leaf" style="--x:84%;--s:24px;--d:20s;--w:-7s"></span>
+  <span class="leaf" style="--x:91%;--s:17px;--d:16s;--w:-2s"></span>
+  <span class="leaf" style="--x:96%;--s:26px;--d:23s;--w:-17s"></span>
+</div>
+
+<!-- ============ NAVIGATION ============ -->
+<nav class="side">
+  <div class="brand"><svg><use href="#i-logo"/></svg><span>Eco2036</span></div>
+  <a href="#home"><svg><use href="#i-logo"/></svg>Home</a>
+  <a href="#timeline"><svg><use href="#i-calendar"/></svg>Timeline</a>
+  <a href="#topics"><svg><use href="#i-recycle"/></svg>Topics</a>
+  <a href="#chart"><svg><use href="#i-thermo"/></svg>Warming</a>
+  <a href="#scenarios"><svg><use href="#i-tree"/></svg>Scenarios</a>
+  <a href="#tunisia"><svg viewBox="0 0 90 60"><use href="#i-tn"/></svg>Tunisia</a>
+  <a href="#actions"><svg><use href="#i-bolt"/></svg>Actions</a>
+  <a href="#quiz"><svg><use href="#i-quiz"/></svg>Quiz</a>
+  <div class="foot">Environment 2026 → 2036</div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="home">
+  <!-- BACK BUTTON: top-left of the page header (plain link, no JavaScript) -->
+  <a class="door-btn" href="index.html" title="Back to the Doors">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <defs><linearGradient id="gDoor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d97706"/><stop offset="1" stop-color="#78350f"/></linearGradient></defs>
+      <rect x="7" y="3" width="26" height="34" rx="2.5" fill="#064e3b" stroke="#fff" stroke-width="2"/>
+      <g class="door">
+        <rect x="9" y="5" width="22" height="30" rx="1.5" fill="url(#gDoor)"/>
+        <rect x="12" y="8" width="16" height="10" rx="1" fill="none" stroke="#fcd34d" stroke-width="1" opacity=".6"/>
+        <rect x="12" y="21" width="16" height="11" rx="1" fill="none" stroke="#fcd34d" stroke-width="1" opacity=".6"/>
+        <circle cx="27" cy="21" r="1.9" fill="#fde047"/>
+      </g>
+    </svg>
+    <span>Back to the Doors</span>
+  </a>
+  <div>
+    <span class="tag">Project · 2026 → 2036</span>
+    <h1>Environment: <span>a decade to act</span></h1>
+    <p>The next ten years will decide how our planet looks for generations. Here is what experts expect, and what we can still change.</p>
+    <a class="btn" href="#timeline">Explore the decade</a>
+  </div>
+
+  <!-- Realistic rotating Earth -->
+  <svg class="globe" viewBox="0 0 200 200" role="img" aria-label="Rotating Earth">
+    <defs>
+      <radialGradient id="ocean" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".55" stop-color="#0284c7"/><stop offset="1" stop-color="#0c4a6e"/></radialGradient>
+      <radialGradient id="atmo" cx="50%" cy="50%" r="50%"><stop offset=".82" stop-color="#7dd3fc" stop-opacity="0"/><stop offset="1" stop-color="#bae6fd" stop-opacity=".95"/></radialGradient>
+      <radialGradient id="shade" cx="30%" cy="28%" r="85%"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+      <linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#166534"/></linearGradient>
+      <clipPath id="gclip"><circle cx="100" cy="100" r="80"/></clipPath>
+      <g id="cont">
+        <path d="M30 40C50 25 80 30 85 50C90 65 70 70 75 90C80 110 60 125 50 150C40 165 30 150 35 130C38 110 20 90 25 70C20 55 22 48 30 40Z"/>
+        <path d="M150 45C170 35 195 42 200 60C210 75 195 90 200 110C203 135 185 150 172 140C160 125 165 105 150 95C140 80 138 55 150 45Z"/>
+        <path d="M215 40C240 30 285 35 300 55C310 70 290 85 270 82C250 95 235 80 225 70C212 62 205 50 215 40Z"/>
+        <path d="M255 120C270 112 292 118 295 132C297 145 275 150 262 145C250 138 247 127 255 120Z"/>
+      </g>
+      <g id="cloudsG" fill="#fff" opacity=".55">
+        <ellipse cx="60" cy="70" rx="26" ry="6"/><ellipse cx="120" cy="115" rx="30" ry="6"/>
+        <ellipse cx="190" cy="60" rx="24" ry="5"/><ellipse cx="250" cy="100" rx="30" ry="6"/>
+        <ellipse cx="300" cy="140" rx="22" ry="5"/>
+      </g>
+    </defs>
+    <circle cx="100" cy="100" r="96" fill="url(#atmo)"/>
+    <circle cx="100" cy="100" r="80" fill="url(#ocean)"/>
+    <g clip-path="url(#gclip)">
+      <g class="spin" fill="url(#land)"><use href="#cont"/><use href="#cont" x="320"/></g>
+      <g class="spin2"><use href="#cloudsG"/><use href="#cloudsG" x="320"/></g>
+    </g>
+    <circle cx="100" cy="100" r="80" fill="url(#shade)"/>
+  </svg>
+
+  <div class="hero-clip">
+    <svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60C150 0 450 120 600 60C750 0 1050 120 1200 60V120H0Z"/></svg>
+    <svg class="wave w2" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 70C150 20 450 110 600 70C750 30 1050 110 1200 70V120H0Z"/></svg>
+  </div>
+</header>
+
+<!-- ============ KEY NUMBERS ============ -->
+<div class="stats">
+  <div class="stat reveal"><svg class="ico"><use href="#i-calendar"/></svg><strong>10</strong><small>years to act</small></div>
+  <div class="stat reveal"><svg class="ico"><use href="#i-thermo"/></svg><strong>1.5 °C</strong><small>Paris Agreement limit</small></div>
+  <div class="stat reveal"><svg class="ico"><use href="#i-bolt"/></svg><strong>×3</strong><small>renewable capacity goal by 2030</small></div>
+  <div class="stat reveal"><svg class="ico"><use href="#i-tree"/></svg><strong>30%</strong><small>land and sea to protect by 2030</small></div>
+</div>
+
+<!-- ============ TIMELINE ============ -->
+<section id="timeline">
+  <span class="tag">Timeline</span>
+  <h2>What to expect, year by year</h2>
+  <p class="lead">Expectations based on international goals and scientific projections. They are not certain: they depend on the choices made now.</p>
+  <div class="timeline">
+    <div class="event reveal"><div class="box"><div class="year">2026</div>
+      <p>Starting point: record global temperatures in recent years and fast growth of solar and wind power.</p></div></div>
+    <div class="event reveal"><div class="box"><div class="year">2028</div>
+      <p>Electric vehicles are expected to take a much bigger share of new car sales in many countries.</p></div></div>
+    <div class="event reveal"><div class="box"><div class="year">2030</div>
+      <p>Key deadline for many targets: renewable energy, lower emissions, and protecting 30% of nature.</p></div></div>
+    <div class="event reveal"><div class="box"><div class="year">2033</div>
+      <p>Water stress is projected to grow in dry regions, including North Africa and the Mediterranean.</p></div></div>
+    <div class="event reveal"><div class="box"><div class="year">2036</div>
+      <p>Scientists warn that warming could be near or above 1.5 °C unless emissions fall quickly.</p></div></div>
+  </div>
+</section>
+
+<!-- ============ TOPICS ============ -->
+<section id="topics">
+  <span class="tag">Key topics</span>
+  <h2>Four challenges for the decade</h2>
+  <p class="lead">Hover (or tap) a card to see what is expected.</p>
+  <div class="grid">
+    <div class="flip c1 reveal" tabindex="0"><div class="flip-inner">
+      <div class="face front"><svg class="ico"><use href="#i-sun"/></svg><h3>Energy</h3></div>
+      <div class="face back"><p>Solar and wind keep getting cheaper and become the main source of new electricity.</p></div>
+    </div></div>
+    <div class="flip c2 reveal" tabindex="0"><div class="flip-inner">
+      <div class="face front"><svg class="ico"><use href="#i-drop"/></svg><h3>Water</h3></div>
+      <div class="face back"><p>Droughts push countries to save water, reuse it and build desalination plants.</p></div>
+    </div></div>
+    <div class="flip c3 reveal" tabindex="0"><div class="flip-inner">
+      <div class="face front"><svg class="ico"><use href="#i-flame"/></svg><h3>Extreme heat</h3></div>
+      <div class="face back"><p>Heat waves, wildfires and floods are expected to become more frequent.</p></div>
+    </div></div>
+    <div class="flip c4 reveal" tabindex="0"><div class="flip-inner">
+      <div class="face front"><svg class="ico"><use href="#i-recycle"/></svg><h3>Waste</h3></div>
+      <div class="face back"><p>Stricter rules on plastic and more recycling and reuse.</p></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ CHART ============ -->
+<section id="chart">
+  <span class="tag">Warming</span>
+  <h2>Two paths for global warming</h2>
+  <p class="lead">A simple comparison of what could happen if we act fast or if we do not.</p>
+  <div class="chart reveal">
+    <div class="bars">
+      <div class="group"><div class="col opt" style="height:35%" data-v="1.4"></div><div class="col pes" style="height:40%" data-v="1.5"></div></div>
+      <div class="group"><div class="col opt" style="height:38%" data-v="1.5"></div><div class="col pes" style="height:50%" data-v="1.7"></div></div>
+      <div class="group"><div class="col opt" style="height:40%" data-v="1.5"></div><div class="col pes" style="height:62%" data-v="1.9"></div></div>
+      <div class="group"><div class="col opt" style="height:42%" data-v="1.5"></div><div class="col pes" style="height:75%" data-v="2.1"></div></div>
+    </div>
+    <div class="labels"><span>2026</span><span>2029</span><span>2032</span><span>2036</span></div>
+    <div class="legend">
+      <span><i style="background:#16a34a"></i>Fast action</span>
+      <span><i style="background:#dc2626"></i>Slow action</span>
+    </div>
+    <p class="note">Illustrative values in °C above pre-industrial level. Replace them with real data from IPCC or Copernicus.</p>
+  </div>
+</section>
+
+<!-- ============ SCENARIOS ============ -->
+<section id="scenarios">
+  <span class="tag">Scenarios</span>
+  <h2>Two possible futures</h2>
+  <div class="tabs">
+    <input type="radio" name="sc" id="t-opt" checked>
+    <input type="radio" name="sc" id="t-pes">
+    <div class="tab-labels">
+      <label for="t-opt">Optimistic</label>
+      <label for="t-pes">Pessimistic</label>
+    </div>
+    <div class="panel p-opt">
+      <h3>We act together</h3>
+      <ul>
+        <li>Fast shift to clean energy and public transport</li>
+        <li>Forests, wetlands and oceans protected and restored</li>
+        <li>Cleaner air and cities, and new green jobs</li>
+      </ul>
+    </div>
+    <div class="panel p-pes">
+      <h3>We delay action</h3>
+      <ul>
+        <li>Emissions stay high and warming keeps rising</li>
+        <li>Severe droughts, floods and food shortages</li>
+        <li>Loss of biodiversity and rising sea levels</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TUNISIA ============ -->
+<section id="tunisia">
+  <div class="tn reveal">
+    <svg class="flag"><use href="#i-tn"/></svg><br>
+    <span class="tag">Focus</span>
+    <h2>And in Tunisia?</h2>
+    <ul>
+      <li>Water scarcity is one of the biggest challenges for the coming years.</li>
+      <li>Strong sun makes solar energy a major opportunity; the country has set renewable energy targets for 2030.</li>
+      <li>Coastal areas face risks from rising seas and erosion.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ACTIONS ============ -->
+<section id="actions">
+  <span class="tag">Actions</span>
+  <h2>What can we do?</h2>
+  <details open><summary>At home</summary><p>Save water and electricity, sort waste, avoid single-use plastic, and choose efficient appliances.</p></details>
+  <details><summary>At school and in the community</summary><p>Plant trees, organize clean-up days, and start awareness campaigns.</p></details>
+  <details><summary>In your future career</summary><p>Look into green jobs: solar energy, recycling, smart agriculture and water management.</p></details>
+</section>
+
+<!-- ============ QUIZ (CSS only) ============ -->
+<section id="quiz">
+  <span class="tag">Quiz</span>
+  <h2>Test your knowledge</h2>
+  <p class="lead">Five quick questions about the environment and the 2026–2036 decade. Pick an answer to see the explanation.</p>
+  <form class="quiz">
+    <div class="q" id="q1">
+      <h3>1. What is the long-term temperature goal of the Paris Agreement?</h3>
+      <label class="o"><input type="radio" name="q1" class="ok"><span>Keep warming well below 2 °C, aiming for 1.5 °C</span></label>
+      <label class="o"><input type="radio" name="q1" class="no"><span>Keep warming below 4 °C</span></label>
+      <label class="o"><input type="radio" name="q1" class="no"><span>Return to 1900 temperatures by 2036</span></label>
+      <p class="fb good">Correct! The goal is well below 2 °C above pre-industrial levels, while pursuing 1.5 °C.</p>
+      <p class="fb bad">Not quite. The goal is well below 2 °C above pre-industrial levels, while pursuing 1.5 °C.</p>
+    </div>
+    <div class="q" id="q2">
+      <h3>2. By 2030, countries aimed to multiply global renewable energy capacity by how much?</h3>
+      <label class="o"><input type="radio" name="q2" class="no"><span>Two</span></label>
+      <label class="o"><input type="radio" name="q2" class="ok"><span>Three</span></label>
+      <label class="o"><input type="radio" name="q2" class="no"><span>Ten</span></label>
+      <p class="fb good">Correct! The global goal is to triple renewable capacity by 2030.</p>
+      <p class="fb bad">Not quite. The global goal is to triple renewable capacity by 2030.</p>
+    </div>
+    <div class="q" id="q3">
+      <h3>3. What share of land and sea is targeted for protection by 2030?</h3>
+      <label class="o"><input type="radio" name="q3" class="no"><span>10%</span></label>
+      <label class="o"><input type="radio" name="q3" class="ok"><span>30%</span></label>
+      <label class="o"><input type="radio" name="q3" class="no"><span>60%</span></label>
+      <p class="fb good">Correct! The global biodiversity target is to protect 30% of land and sea by 2030.</p>
+      <p class="fb bad">Not quite. The global biodiversity target is to protect 30% of land and sea by 2030.</p>
+    </div>
+    <div class="q" id="q4">
+      <h3>4. Which gas is the main driver of human-caused global warming?</h3>
+      <label class="o"><input type="radio" name="q4" class="no"><span>Oxygen</span></label>
+      <label class="o"><input type="radio" name="q4" class="no"><span>Nitrogen</span></label>
+      <label class="o"><input type="radio" name="q4" class="ok"><span>Carbon dioxide (CO₂)</span></label>
+      <p class="fb good">Correct! CO₂ from burning coal, oil and gas is the biggest contributor.</p>
+      <p class="fb bad">Not quite. Carbon dioxide (CO₂) from burning coal, oil and gas is the biggest contributor.</p>
+    </div>
+    <div class="q" id="q5">
+      <h3>5. Which region is expected to face growing water stress in the coming years?</h3>
+      <label class="o"><input type="radio" name="q5" class="ok"><span>North Africa and the Mediterranean</span></label>
+      <label class="o"><input type="radio" name="q5" class="no"><span>Antarctica</span></label>
+      <label class="o"><input type="radio" name="q5" class="no"><span>The Amazon river delta only</span></label>
+      <p class="fb good">Correct! Dry regions such as North Africa and the Mediterranean are projected to be hit hard, which includes Tunisia.</p>
+      <p class="fb bad">Not quite. Dry regions such as North Africa and the Mediterranean are projected to be hit hard, which includes Tunisia.</p>
+    </div>
+    <!-- hidden checkbox: the "Submit" label toggles it, CSS shows the celebration -->
+    <input type="checkbox" id="done" aria-hidden="true">
+
+    <div class="result">
+      <strong class="score"></strong>
+      <p class="perfect">Perfect score! You are ready to defend this project.</p>
+      <div class="actions">
+        <label for="done" class="btn submit" role="button" tabindex="0">Submit the quiz</label>
+        <button type="reset" class="btn restart">Restart the quiz</button>
+      </div>
+    </div>
+
+    <!-- CONGRATULATIONS OVERLAY -->
+    <div class="overlay">
+      <div class="confetti" aria-hidden="true">
+        <i style="--x:42%;--d:6.3s;--w:-3.6s;--c:#16a34a"></i>
+        <i style="--x:7%;--d:3.4s;--w:-2.8s;--c:#22c55e"></i>
+        <i style="--x:47%;--d:5.1s;--w:-0.5s;--c:#0ea5e9"></i>
+        <i style="--x:28%;--d:3.3s;--w:-3.4s;--c:#facc15"></i>
+        <i style="--x:9%;--d:4.0s;--w:-2.7s;--c:#f97316"></i>
+        <i style="--x:8%;--d:5.9s;--w:-5.3s;--c:#ef4444"></i>
+        <i style="--x:29%;--d:5.3s;--w:-2.5s;--c:#a855f7"></i>
+        <i style="--x:8%;--d:5.1s;--w:-3.6s;--c:#ec4899"></i>
+        <i style="--x:29%;--d:3.4s;--w:-0.8s;--c:#16a34a"></i>
+        <i style="--x:38%;--d:4.6s;--w:-2.8s;--c:#22c55e"></i>
+        <i style="--x:74%;--d:4.2s;--w:-1.1s;--c:#0ea5e9"></i>
+        <i style="--x:24%;--d:3.5s;--w:-2.6s;--c:#facc15"></i>
+        <i style="--x:25%;--d:4.4s;--w:-2.7s;--c:#f97316"></i>
+        <i style="--x:9%;--d:5.1s;--w:-2.3s;--c:#ef4444"></i>
+        <i style="--x:64%;--d:5.4s;--w:-3.4s;--c:#a855f7"></i>
+        <i style="--x:41%;--d:4.7s;--w:-0.5s;--c:#ec4899"></i>
+        <i style="--x:47%;--d:4.2s;--w:-1.2s;--c:#16a34a"></i>
+        <i style="--x:90%;--d:5.8s;--w:-5.5s;--c:#22c55e"></i>
+        <i style="--x:39%;--d:4.9s;--w:-0.7s;--c:#0ea5e9"></i>
+        <i style="--x:94%;--d:4.7s;--w:-2.3s;--c:#facc15"></i>
+        <i style="--x:10%;--d:3.6s;--w:-3.5s;--c:#f97316"></i>
+        <i style="--x:97%;--d:4.3s;--w:-0.4s;--c:#ef4444"></i>
+        <i style="--x:54%;--d:3.3s;--w:-2.0s;--c:#a855f7"></i>
+        <i style="--x:98%;--d:5.0s;--w:-1.3s;--c:#ec4899"></i>
+        <i style="--x:41%;--d:4.3s;--w:-3.9s;--c:#16a34a"></i>
+        <i style="--x:64%;--d:5.1s;--w:-3.3s;--c:#22c55e"></i>
+        <i style="--x:12%;--d:6.3s;--w:-3.2s;--c:#0ea5e9"></i>
+        <i style="--x:86%;--d:3.4s;--w:-1.6s;--c:#facc15"></i>
+        <i style="--x:40%;--d:5.3s;--w:-0.0s;--c:#f97316"></i>
+        <i style="--x:58%;--d:4.1s;--w:-3.7s;--c:#ef4444"></i>
+        <i style="--x:86%;--d:4.3s;--w:-0.4s;--c:#a855f7"></i>
+        <i style="--x:46%;--d:3.8s;--w:-5.3s;--c:#ec4899"></i>
+        <i style="--x:8%;--d:3.9s;--w:-4.3s;--c:#16a34a"></i>
+        <i style="--x:95%;--d:4.0s;--w:-3.7s;--c:#22c55e"></i>
+      </div>
+      <div class="modal">
+        <svg class="trophy" viewBox="0 0 64 64" aria-hidden="true">
+          <defs><linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde047"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs>
+          <path d="M14 12H6c0 12 4 18 12 20M50 12h8c0 12-4 18-12 20" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+          <path d="M14 8h36v14c0 11-8 19-18 19S14 33 14 22Z" fill="url(#gGold)"/>
+          <rect x="29" y="41" width="6" height="8" fill="#d97706"/>
+          <rect x="20" y="49" width="24" height="7" rx="2" fill="url(#gGold)"/>
+          <rect x="16" y="55" width="32" height="5" rx="2" fill="#92400e"/>
+          <path d="M20 14v8c0 6 3 11 7 14" stroke="#fff" stroke-width="3" opacity=".55" fill="none" stroke-linecap="round"/>
+          <polygon fill="#fff" points="32,15 33.9,20.2 39.4,20.4 35,23.8 36.6,29 32,26 27.4,29 29,23.8 24.6,20.4 30.1,20.2"/>
+        </svg>
+        <h3 class="m-normal">Congratulations!</h3>
+        <h3 class="m-perfect">Perfect score! Congratulations!</h3>
+        <p class="final"></p>
+        <p class="m-normal">You finished the quiz. Keep learning, every action counts for the planet.</p>
+        <p class="m-perfect">You really know your environment topics. Thank you for caring about our future!</p>
+        <label for="done" class="btn close" role="button" tabindex="0">Close</label>
+      </div>
+    </div>
+  </form>
+</section>
+
+<!-- ============ LANDSCAPE FOOTER (spinning wind turbines) ============ -->
+<svg class="land" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="gHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#14532d"/></linearGradient>
+  </defs>
+  <path d="M0 150C200 90 400 120 600 100C800 80 1000 120 1200 90V260H0Z" fill="#4ade80" opacity=".85"/>
+
+  <g transform="translate(220 45)">
+    <path d="M-2.5 0H2.5L4 100H-4Z" fill="#f1f5f9"/>
+    <g class="rotor" style="--r:7s" fill="#fff" stroke="#cbd5e1" stroke-width=".8">
+      <path d="M0 0L-3-4L-1-44H1L3-4Z"/><path transform="rotate(120)" d="M0 0L-3-4L-1-44H1L3-4Z"/><path transform="rotate(240)" d="M0 0L-3-4L-1-44H1L3-4Z"/>
+    </g>
+    <circle r="4" fill="#e2e8f0"/>
+  </g>
+  <g transform="translate(560 35)">
+    <path d="M-3 0H3L4.5 100H-4.5Z" fill="#f1f5f9"/>
+    <g class="rotor" style="--r:5s" fill="#fff" stroke="#cbd5e1" stroke-width=".8">
+      <path d="M0 0L-3.5-4L-1-50H1L3.5-4Z"/><path transform="rotate(120)" d="M0 0L-3.5-4L-1-50H1L3.5-4Z"/><path transform="rotate(240)" d="M0 0L-3.5-4L-1-50H1L3.5-4Z"/>
+    </g>
+    <circle r="4.5" fill="#e2e8f0"/>
+  </g>
+  <g transform="translate(930 48)">
+    <path d="M-2.5 0H2.5L4 95H-4Z" fill="#f1f5f9"/>
+    <g class="rotor" style="--r:8s" fill="#fff" stroke="#cbd5e1" stroke-width=".8">
+      <path d="M0 0L-3-4L-1-42H1L3-4Z"/><path transform="rotate(120)" d="M0 0L-3-4L-1-42H1L3-4Z"/><path transform="rotate(240)" d="M0 0L-3-4L-1-42H1L3-4Z"/>
+    </g>
+    <circle r="4" fill="#e2e8f0"/>
+  </g>
+
+  <path d="M0 200C250 150 450 190 700 160C900 135 1050 170 1200 150V260H0Z" fill="url(#gHill)"/>
+
+  <g transform="translate(90 172)"><rect x="-3" width="6" height="22" fill="#7c4a1e"/><circle cy="-6" r="16" fill="#15803d"/><circle cx="-9" cy="2" r="11" fill="#16a34a"/><circle cx="9" cy="2" r="11" fill="#22c55e"/></g>
+  <g transform="translate(330 175)"><rect x="-3" width="6" height="22" fill="#7c4a1e"/><circle cy="-6" r="16" fill="#15803d"/><circle cx="-9" cy="2" r="11" fill="#16a34a"/><circle cx="9" cy="2" r="11" fill="#22c55e"/></g>
+  <g transform="translate(650 150)"><rect x="-3" width="6" height="22" fill="#7c4a1e"/><circle cy="-6" r="16" fill="#15803d"/><circle cx="-9" cy="2" r="11" fill="#16a34a"/><circle cx="9" cy="2" r="11" fill="#22c55e"/></g>
+  <g transform="translate(880 145)"><rect x="-3" width="6" height="22" fill="#7c4a1e"/><circle cy="-6" r="16" fill="#15803d"/><circle cx="-9" cy="2" r="11" fill="#16a34a"/><circle cx="9" cy="2" r="11" fill="#22c55e"/></g>
+  <g transform="translate(1110 138)"><rect x="-3" width="6" height="22" fill="#7c4a1e"/><circle cy="-6" r="16" fill="#15803d"/><circle cx="-9" cy="2" r="11" fill="#16a34a"/><circle cx="9" cy="2" r="11" fill="#22c55e"/></g>
+</svg>
+
+<footer>
+  <p>Project: Environment 2026–2036 · Sources: IPCC · UNEP · IEA · Copernicus · NASA</p>
+</footer>
+
+</body>
+</html>

@@ -192,6 +192,24 @@ export function MuseumHubClient() {
               relevez les deux défis de l&apos;équipe <strong>ISETCH X</strong>.
             </p>
             <div className="wings-grid">
+              <Link href="/portail/" className="wing-card">
+                <span className="wing-ico" aria-hidden="true">🌌</span>
+                <h3>Portail ISETCH × Google Club</h3>
+                <p>Accueil cosmique animé avec polaroïds du futur et cité lumineuse.</p>
+                <span className="wing-cta">Ouvrir le portail →</span>
+              </Link>
+              <Link href="/time-shift/" className="wing-card">
+                <span className="wing-ico" aria-hidden="true">📡</span>
+                <h3>TIME//SHIFT · Transmission</h3>
+                <p>Matrice de transmission d&apos;urgence temporelle avant d&apos;entrer dans les défis.</p>
+                <span className="wing-cta">Recevoir le signal →</span>
+              </Link>
+              <Link href="/chronos/" className="wing-card">
+                <span className="wing-ico" aria-hidden="true">⏳</span>
+                <h3>CHRONOS · Portes du temps</h3>
+                <p>Traversée immersive de quatre décennies et horizon des événements.</p>
+                <span className="wing-cta">Franchir les portes →</span>
+              </Link>
               <Link href="/salles/sante/" className="wing-card wing-health">
                 <span className="wing-ico" aria-hidden="true">💊</span>
                 <h3>La Pharmacie du Futur</h3>
@@ -199,6 +217,18 @@ export function MuseumHubClient() {
                 <span className="wing-cta">
                   Entrer dans la salle → {badges.health ? `(${badges.health})` : ''}
                 </span>
+              </Link>
+              <Link href="/salles/environnement/" className="wing-card">
+                <span className="wing-ico" aria-hidden="true">🌿</span>
+                <h3>Environnement (2026–2036)</h3>
+                <p>Salle Climat · Ciel dynamique au scroll, frise verte, cartes et quiz.</p>
+                <span className="wing-cta">Agir pour le climat →</span>
+              </Link>
+              <Link href="/salles/technologie/" className="wing-card">
+                <span className="wing-ico" aria-hidden="true">🤖</span>
+                <h3>Technologie 2046 · Pastel</h3>
+                <p>Salle Tech · Réseau neuronal, voitures volantes et futur apaisé.</p>
+                <span className="wing-cta">Explorer la tech →</span>
               </Link>
               <Link href="/salles/espace/" className="wing-card wing-space">
                 <span className="wing-ico" aria-hidden="true">🪐</span>
